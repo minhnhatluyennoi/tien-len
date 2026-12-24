@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Tiến lên miền Nam</title>
-<meta name="claude:search" content="A playable Tiến Lên Miền Nam card game (Vietnamese Southern poker, Thirteen, Killer 13). One player faces three computer opponents at five difficulty levels shown as chilli peppers. Cards are played on a woven straw mat over a lacquer red floor, with chopping twos, bombs, scores and a short rules guide.">
+<meta name="claude:search" content="A playable Tiến Lên Miền Nam card game (Vietnamese Southern poker, Thirteen, Killer 13). One player faces three computer opponents at five difficulty levels shown as chilli peppers, or opens an online room and plays with up to three friends by link or room code. Cards are played on a woven straw mat over a lacquer red floor, with chopping twos, bombs, scores and a short rules guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--floor:#7e1626;--deep:#560c19;--straw:#edbd52;--straw2:#dfa93c;--pink:#c81e5a;--leaf:#17705a;--ink:#2b0a10;--card:#fffdf8;--red:#d01530}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--floor);color:#fff;font:500 16px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
@@ -23,11 +23,12 @@ h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.05;font-weight:800;fl
 #lv button.on{opacity:1}#lv button:hover{transform:translateY(-3px)}
 #lv svg{width:32px;height:36px;display:block;margin:auto}
 #lvn{font-weight:700;min-width:76px;padding-left:6px}
+#room{background:var(--straw);color:var(--ink)}
 .pill{height:44px;padding:0 16px;border-radius:22px;background:var(--deep);font-weight:700}
 </style>
 <header><h1>Tiến lên miền Nam</h1>
 <div id="lv" role="group" aria-label="Độ khó của bot"></div>
-<button class="pill" id="help">Luật</button></header>
+<button class="pill" id="room"></button><button class="pill" id="help">Luật</button></header>
 <style>
 #mat{flex:1 1 0;position:relative;min-height:270px;border-radius:10px;color:var(--ink);
  background:repeating-linear-gradient(0deg,#0000 0 3px,#a8691a2e 3px 4px),repeating-linear-gradient(90deg,var(--straw) 0 14px,var(--straw2) 14px 28px);
@@ -55,6 +56,10 @@ h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.05;font-weight:800;fl
 #boom{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9}
 #boom b{background:var(--red);color:#fff;font-size:clamp(24px,5vw,44px);font-weight:800;line-height:1.05;padding:12px 26px;border-radius:14px;rotate:-4deg;text-align:center;box-shadow:0 6px 0 var(--ink);animation:slam 1.7s both}
 @keyframes slam{0%{scale:2.4;opacity:0}14%{scale:1;opacity:1}85%{opacity:1}100%{opacity:0}}
+.lobby{display:grid;gap:8px;justify-items:center;text-align:center;width:100%;line-height:1.2}
+.lobby b{font-size:clamp(34px,7vw,64px);line-height:1;letter-spacing:.06em;font-weight:800}
+.lobby .btn{background:#fff;width:min(230px,100%);padding:0 8px}.lobby .btn.go{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--ink)}
+.old .row{opacity:.4}
 .c{display:block;width:var(--w);aspect-ratio:5/7;border-radius:7px;background:var(--card);color:#16151a;position:relative;box-shadow:0 0 0 1px #0003,-2px 2px 5px #0003;font-weight:800;line-height:.92;text-align:left;user-select:none}
 .c.r{color:var(--red)}
 .c i{position:absolute;left:7%;top:6%;font-style:normal;font-size:calc(var(--w)*.36);display:block;width:calc(var(--w)*.36);text-align:center;letter-spacing:-.06em}
@@ -80,10 +85,11 @@ h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.05;font-weight:800;fl
 #hand .row button{height:calc(var(--w)*1.4);text-align:left}
 #hand .c{transition:translate .12s}
 #hand [aria-pressed=true] .c{translate:0 -16px;box-shadow:0 0 0 3px var(--straw),0 6px 8px #0005}
-@media(max-width:620px){#app{padding-inline:16px;gap:8px}h1{flex-basis:100%}#help{margin-left:auto}#lvn{min-width:64px}
+@media(max-width:620px){#app{padding-inline:16px;gap:8px}h1{flex-basis:calc(100% - 80px)}#help{order:1}#lv{order:2;margin-right:auto}#room{order:3}#lv button{width:28px}#lv svg{width:25px}#lvn{min-width:0!important;padding-left:4px}header{gap:4px 6px}.pill{padding:0 11px}#lvn{min-width:64px}
 #mat{padding:0}.seat{width:78px}.face{width:56px;height:56px}#s1{right:26px;top:44%}#s3{left:22px;top:44%}#pile{left:98px;right:98px;top:84px;--w:50px}#pile .row{--w:50px}
 #hand{--w:58px;padding-top:16px}#hand .row+.row{margin-top:-14px}
 #mine{flex:1 0 100%;display:flex;justify-content:center;gap:10px;padding:2px}.btn{flex:1 1 auto;padding:0 10px}.btn.go{min-width:110px}}
+.badge #app{padding-bottom:60px}#mine em{font-style:normal;font-variant-numeric:tabular-nums}
 @media(max-height:640px){#hand{--w:58px}}
 </style>
 <section id="me" aria-label="Bài của bạn"><div id="bar"><div id="mine"></div>
@@ -101,232 +107,31 @@ dialog .btn{background:var(--red);color:#fff;width:100%;margin-top:16px}dialog .
 .ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 14px;align-items:center;padding:9px 0;border-top:2px solid #2b0a101a;line-height:1.3}
 .ex .row{display:flex;--w:36px}.ex .row>*{flex:0 1 calc(var(--w) + 3px)}.ex .row>:last-child{flex:0 0 var(--w)}
 </style>
+<style>
+#net label{display:block;font-weight:700;margin-top:10px}
+#net input{width:100%;height:50px;border:2px solid #2b0a1040;border-radius:12px;padding:0 14px;font:700 18px "Baloo 2",system-ui,sans-serif;background:#fff;color:var(--ink)}
+#net input:focus{outline:3px solid var(--straw);border-color:var(--ink)}
+#code{text-transform:uppercase;letter-spacing:.2em}
+#net .two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}#net .two .btn{width:auto;margin:0;height:50px}
+#neterr{color:var(--red);font-weight:700;min-height:24px;margin:8px 0 0}
+#net .big{font-size:44px;font-weight:800;letter-spacing:.08em;line-height:1.1}
+</style>
+<dialog id="net" aria-labelledby="nett"><h2 id="nett"></h2>
+<div id="out"><label for="name">Tên của bạn</label><input id="name" maxlength="12" autocomplete="nickname">
+<button class="btn" id="mk">Tạo phòng mới</button>
+<div class="two"><div><label for="code">Mã phòng</label><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><button class="btn" id="jn">Vào phòng</button></div></div>
+<div id="in"><div class="big" id="incode"></div><button class="btn" id="copy">Chép link mời</button><button class="btn alt" id="quit">Rời phòng</button></div>
+<p id="neterr" role="status"></p><button class="btn alt" id="netx">Đóng</button></dialog>
 <dialog id="end" aria-labelledby="endt"><h2 id="endt"></h2><div id="ranks"></div><button class="btn" id="again">Ván mới</button></dialog>
 <dialog id="rules" aria-labelledby="rt"><h2 id="rt" tabindex="-1" autofocus style="outline:0">Hết bài trước là thắng</h2><div id="exs"></div><button class="btn" id="ok">Chơi tiếp</button><button class="btn alt" id="reset">Xoá điểm, chơi lại từ đầu</button></dialog>
-<script>
-/* Card = 0..51. rank = c>>2 (0 is "3", 11 is "A", 12 is "2"). suit = c&3 (spade, club, diamond, heart). */
-const R = c => c >> 2, S = c => c & 3, BLACK2 = [48, 49];
-const asc = (a, b) => a - b;
-
-/* ---------- combinations ---------- */
-function classify(cs) {
-  const c = [...cs].sort(asc), n = c.length, top = c[n - 1];
-  if (!n) return null;
-  if (c.every(x => R(x) === R(c[0]))) return n > 4 ? null : { t: ['', 'single', 'pair', 'triple', 'quad'][n], n, top, cards: c };
-  if (R(top) === 12 || n < 3) return null;
-  if (c.every((x, i) => !i || R(x) === R(c[i - 1]) + 1)) return { t: 'run', n, top, cards: c };
-  if (n >= 6 && n % 2 === 0 && c.every((x, i) => R(x) === R(c[0]) + (i >> 1))) return { t: 'pairs', n, top, cards: c };
-  return null;
-}
-const isBomb = m => m.t === 'quad' || m.t === 'pairs';
-const isTwos = m => R(m.top) === 12;
-function beats(a, b) {
-  if (a.t === b.t && a.n === b.n) return a.top > b.top;
-  if (a.t === 'pairs') {
-    if (a.n === 6) return b.t === 'single' && isTwos(b);
-    return (isTwos(b) && b.n <= 2) || b.t === 'quad' || (b.t === 'pairs' && b.n < a.n);
-  }
-  if (a.t === 'quad') return (isTwos(b) && b.n <= 2) || (b.t === 'pairs' && b.n === 6);
-  return false;
-}
-/* Every useful play from a hand. With a table, only plays that beat it. */
-function moves(hand, table, must) {
-  const by = Array.from({ length: 13 }, () => []), out = [];
-  for (const c of [...hand].sort(asc)) by[R(c)].push(c);
-  const add = (t, cards) => {
-    const m = { t, n: cards.length, top: cards[cards.length - 1], cards };
-    if ((!table || beats(m, table)) && (!must || cards.includes(0))) out.push(m);
-  };
-  const want = t => !table || table.t === t, twos = table && isTwos(table), T = table ? table.t : '';
-  for (let r = 0; r < 13; r++) {
-    const b = by[r], k = b.length;
-    if (!k) continue;
-    if (want('single')) for (const c of b) add('single', [c]);
-    if (want('pair')) for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) add('pair', [b[i], b[j]]);
-    if (k > 2 && want('triple')) for (let x = k - 1; x >= 0; x--) if (k === 4 || x === 0) add('triple', k === 4 ? b.filter((_, i) => i !== x) : b);
-    if (k === 4 && (!table || twos || T === 'quad' || T === 'pairs')) add('quad', b);
-  }
-  if (want('run')) for (let a = 0; a < 10; a++) {
-    const low = [];
-    for (let r = a; r < 12 && by[r].length; r++) {
-      if (low.length > 1 && (!table || table.n === low.length + 1)) for (const c of by[r]) add('run', [...low, c]);
-      low.push(by[r][0]);
-    }
-  }
-  if (!table || twos || T === 'quad' || T === 'pairs') for (let a = 0; a < 10; a++) {
-    const low = [];
-    for (let r = a; r < 12 && by[r].length > 1; r++) {
-      if (low.length > 3) for (let i = 1; i < by[r].length; i++) add('pairs', [...low, by[r][0], by[r][i]]);
-      low.push(by[r][0], by[r][1]);
-    }
-  }
-  return out;
-}
-/* Four consecutive pairs may cut in even after passing. */
-const cutIn = (hand, table) => hand.length > 7 && (isTwos(table) || isBomb(table)) && moves(hand, table).some(m => m.t === 'pairs' && m.n >= 8);
-
-/* ---------- game state (plain JSON) ---------- */
-function shuffled(a, rnd = Math.random) {
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
-function instant(h) {
-  const n = Array(13).fill(0); h.forEach(c => n[R(c)]++);
-  if (n[12] === 4) return 'Tứ quý heo';
-  if (n.slice(0, 12).every(Boolean)) return 'Sảnh rồng';
-  let run = 0; for (let r = 0; r < 12; r++) { run = n[r] > 1 ? run + 1 : 0; if (run === 5) return '5 đôi thông'; }
-  if (n.reduce((s, k) => s + (k >> 1), 0) === 6) return '6 đôi';
-  return '';
-}
-function deal(leader, rnd) {
-  const d = shuffled([...Array(52).keys()], rnd), hands = [0, 1, 2, 3].map(p => d.slice(p * 13, p * 13 + 13).sort(asc));
-  const s = { hands, turn: leader ?? hands.findIndex(h => h.includes(0)), must: leader == null, table: null, passed: [false, false, false, false],
-    order: [], cong: [], acted: [false, false, false, false], seen: [], pts: [0, 0, 0, 0], chop: null, over: false, white: '' };
-  for (let i = 0; i < 4; i++) {
-    const p = (s.turn + i) % 4, w = instant(hands[p]);
-    if (w) { s.white = w; s.over = true; s.order = [p, ...[1, 2, 3].map(k => (p + k) % 4)]; s.pts = s.pts.map((_, q) => q === p ? 6 : -2); break; }
-  }
-  return s;
-}
-const active = (s, p) => !s.order.includes(p) && !s.cong.includes(p);
-const twoValue = cs => cs.reduce((v, c) => v + (R(c) === 12 ? (S(c) > 1 ? 2 : 1) : 0), 0);
-const worth = m => m.t === 'quad' ? 3 : m.t === 'pairs' ? (m.n === 6 ? 2 : 4) : twoValue(m.cards);
-function settle(s) { if (s.chop) { s.pts[s.chop.from] -= s.chop.amt; s.pts[s.chop.to] += s.chop.amt; s.chop = null; } }
-function finish(s) {
-  settle(s);
-  for (let p = 0; p < 4; p++) if (active(s, p)) s.order.push(p);
-  s.order.push(...s.cong);
-  s.order.forEach((p, i) => { s.pts[p] += [2, 1, -1, -2][i]; });
-  for (const p of s.cong) { s.pts[p] -= 2; s.pts[s.order[0]] += 2; }
-  const last = s.order[3], v = twoValue(s.hands[last]);
-  s.pts[last] -= v; s.pts[s.order[2]] += v;
-  s.over = true;
-}
-function act(s, m) {
-  const p = s.turn, ev = { p, m };
-  if (m) {
-    if (s.table && isBomb(m) && (isTwos(s.table) || isBomb(s.table))) {
-      s.chop = { amt: (s.chop ? s.chop.amt : 0) + worth(s.table), from: s.table.by, to: p };
-      ev.chop = { ...s.chop };
-    }
-    s.hands[p] = s.hands[p].filter(c => !m.cards.includes(c));
-    s.seen.push(...m.cards); s.acted[p] = true; s.must = false; s.table = { ...m, by: p };
-    if (!s.hands[p].length) {
-      s.order.push(p); ev.out = s.order.length;
-      if (s.order.length === 1) { s.cong = [0, 1, 2, 3].filter(q => q !== p && !s.acted[q]); ev.cong = s.cong; }
-    }
-  } else s.passed[p] = true;
-  if ([0, 1, 2, 3].filter(q => active(s, q)).length < 2) { finish(s); return ev; }
-  const owner = s.table.by;
-  for (let i = 1; i < 4; i++) {
-    const q = (p + i) % 4;
-    if (q === owner) break;
-    if (active(s, q) && (!s.passed[q] || cutIn(s.hands[q], s.table))) { s.turn = q; return ev; }
-  }
-  settle(s); s.table = null; s.passed = [false, false, false, false]; ev.clear = true;
-  s.turn = owner; while (!active(s, s.turn)) s.turn = (s.turn + 1) % 4;
-  return ev;
-}
-
-/* ---------- bots ---------- */
-/* How far a hand is from empty: best split into groups, where weak groups cost most. */
-const memo = new Map();
-function split(n, from) {
-  let r = from; while (r < 12 && !n[r]) r++;
-  if (r === 12) return 0;
-  let key = 0; for (let i = r; i < 12; i++) key = key * 5 + n[i];
-  key = key * 12 + r;
-  const hit = memo.get(key); if (hit !== undefined) return hit;
-  const k = n[r]; let best = 99;
-  const tryIt = (cost, take, len) => {
-    for (let i = r; i < r + len; i++) n[i] -= take;
-    const v = cost + split(n, r); if (v < best) best = v;
-    for (let i = r; i < r + len; i++) n[i] += take;
-  };
-  tryIt(1.05 - .045 * r, 1, 1);
-  if (k > 1) tryIt(1 - .04 * r, 2, 1);
-  if (k > 2) tryIt(.75 - .03 * r, 3, 1);
-  if (k > 3) tryIt(-.6, 4, 1);
-  for (let L = 1; r + L <= 12 && n[r + L - 1] > 0; L++) if (L > 2) tryIt(.8 - .02 * (r + L) - .02 * L, 1, L);
-  for (let L = 1; r + L <= 12 && n[r + L - 1] > 1; L++) if (L > 2) tryIt(L === 3 ? -.3 : -.9, 2, L);
-  if (memo.size > 400000) memo.clear();
-  memo.set(key, best); return best;
-}
-function cost(h) {
-  const n = Array(12).fill(0); let v = 0;
-  for (const c of h) if (c > 47) v -= S(c) > 1 ? .35 : .1; else n[c >> 2]++;
-  return v + split(n, 0);
-}
-const without = (h, m) => h.filter(c => !m.cards.includes(c));
-const least = (s, p) => Math.min(...[0, 1, 2, 3].filter(q => q !== p && active(s, q)).map(q => s.hands[q].length));
-
-/* Level 3: plans the whole hand, saves twos and bombs. */
-function planner(s, p, ms) {
-  const h = s.hands[p], base = cost(h), near = least(s, p), lead = !s.table;
-  let best = null, bs = lead ? -99 : (near < 4 || h.length < 5 ? -.6 : 0);
-  for (const m of ms) {
-    if (m.n === h.length) return m;
-    const d = base - cost(without(h, m));
-    let v = lead ? d + .12 * m.n - .03 * R(m.top) : d;
-    if (near === 1 && m.t === 'single') v += lead ? -2 + .05 * m.top : .03 * m.top;
-    v -= .0004 * m.top;
-    if (v > bs) { bs = v; best = m; }
-  }
-  return best;
-}
-/* Level 4: also counts cards, so it knows which plays nobody can beat. */
-function counter(s, p, ms) {
-  const h = s.hands[p], gone = new Set([...s.seen, ...h]), rest = [];
-  for (let c = 0; c < 52; c++) if (!gone.has(c)) rest.push(c);
-  const others = [0, 1, 2, 3].filter(q => q !== p && active(s, q)), big = Math.max(...others.map(q => s.hands[q].length));
-  const boss = m => !moves(rest, m).some(x => x.n <= big);
-  for (const m of ms) if (m.n === h.length) return m;
-  if (h.length < 9) {
-    for (const m of ms) if (classify(without(h, m)) && boss(m)) return m;
-    for (const m of ms) { const l = without(h, m); if (l.length < 7 && boss(m) && moves(l, null).some(x => boss(x) && x.n < l.length && classify(without(l, x)))) return m; }
-  }
-  return planner(s, p, ms);
-}
-/* Level 5: imagines the hidden hands many times and plays each option out. It never sees real hands. */
-function thinker(s, p, ms) {
-  const h = s.hands[p], base = cost(h);
-  let c = ms.map(m => ({ m, v: base - cost(without(h, m)) + .1 * m.n - .02 * R(m.top), sum: 0, k: 0 })).sort((a, b) => b.v - a.v).slice(0, 10);
-  const pick = counter(s, p, ms);
-  if (pick && !c.some(x => x.m === pick)) c.push({ m: pick, sum: 0, k: 0 });
-  if (s.table) c.push({ m: null, sum: 0, k: 0 });
-  const fav = c.find(x => x.m === pick) || c[0]; fav.sum = .15;
-  const gone = new Set([...s.seen, ...h]), rest = [];
-  for (let x = 0; x < 52; x++) if (!gone.has(x)) rest.push(x);
-  let rounds = 0;
-  const round = () => {
-    shuffled(rest); let at = 0;
-    const hands = s.hands.map((g, q) => q === p ? h : rest.slice(at, at += g.length));
-    for (const x of c) {
-      const t = { ...s, hands: [...hands], passed: [...s.passed], order: [...s.order], cong: [...s.cong], acted: [...s.acted], seen: [], pts: [0, 0, 0, 0], chop: s.chop && { ...s.chop } };
-      act(t, x.m);
-      for (let i = 0; !t.over && i < 200; i++) { const o = moves(t.hands[t.turn], t.table, t.must); act(t, o.length ? planner(t, t.turn, o) : null); }
-      x.sum += t.pts[p]; x.k++;
-    }
-    if (++rounds === 24 && c.length > 5) c = c.sort((a, b) => b.sum / b.k - a.sum / a.k).slice(0, 5);
-  };
-  return { single: c.length === 1, step(ms) { const e = performance.now() + ms; do round(); while (performance.now() < e); return rounds; },
-    run(n) { while (rounds < n) round(); }, best: () => c.reduce((a, b) => b.sum / b.k > a.sum / a.k ? b : a).m };
-}
-function quick(s, p, level) {
-  const ms = moves(s.hands[p], s.table, s.must);
-  if (!ms.length) return null;
-  if (level === 1) return s.table && Math.random() < .4 ? null : ms[Math.floor(Math.random() * ms.length)];
-  if (level === 2) {
-    if (s.table) return ms.reduce((a, b) => b.top < a.top ? b : a);
-    const lo = Math.min(...ms.map(m => m.cards[0])), o = ms.filter(m => m.cards[0] === lo);
-    return o[Math.floor(Math.random() * o.length)];
-  }
-  return level === 3 ? planner(s, p, ms) : counter(s, p, ms);
-}
+<script type="module">
+import { R, S, classify, isTwos, beats, moves, deal, act, active, twoValue, cost, without, planner, thinker, quick } from './engine.js';
 {
 const $ = id => document.getElementById(id), KEY = 'tienlen-v1';
 const NAMES = '3 4 5 6 7 8 9 10 J Q K A 2'.split(' '), SUITS = ['bích', 'chuồn', 'rô', 'cơ'];
-const LEVELS = ['Tập sự', 'Dễ', 'Vừa', 'Khó', 'Cao thủ'], WHO = ['Bạn', 'Tèo', 'Bác Tư', 'Cô Na'];
+const LEVELS = ['Tập sự', 'Dễ', 'Vừa', 'Khó', 'Cao thủ'], BOTS = ['Út', 'Tèo', 'Bác Tư', 'Cô Na'];
+let WHO = ['Bạn', 'Tèo', 'Bác Tư', 'Cô Na'];
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const PIP = ['M12 2C9 7 3 10 3 15a4.6 4.6 0 0 0 7.8 3.2L9 22h6l-1.8-3.8A4.6 4.6 0 0 0 21 15c0-5-6-8-9-13z',
   'M12 2a4.7 4.7 0 0 0-4.2 6.9A4.8 4.8 0 1 0 10.9 17L9 22h6l-1.9-5a4.8 4.8 0 1 0 3.1-8.1A4.7 4.7 0 0 0 12 2z',
   'M12 1.500 20 12l-8 10.500L4 12z', 'M12 21.500C5 16 2 12.500 2 8.300A5.300 5.300 0 0 1 12 5.800 5.300 5.300 0 0 1 22 8.300C22 12.500 19 16 12 21.500z'];
@@ -337,36 +142,43 @@ const row = cs => `<div class="row">${cs.map(c => `<div>${card(c)}</div>`).join(
 
 const skin = (a, extra, bg, shirt) => `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="${bg}" d="M0 0h100v100H0z"/><path fill="${shirt}" d="M10 100c2-22 18-28 40-28s38 6 40 28z"/><path fill="${a}" d="M41 62h18v14a9 9 0 0 1-18 0z"/><path fill="#0002" d="M41 68q9 9 18 0v5q-9 8-18 0z"/>${extra}</svg>`;
 const eyes = (y, x = 10) => `<g fill="#24110f"><circle cx="${50 - x}" cy="${y}" r="3.200"/><circle cx="${50 + x}" cy="${y}" r="3.200"/></g>`;
-const FACE = [
+const FACES = [
   skin('#e9ae7c', `<circle cx="50" cy="48" r="23" fill="#e9ae7c"/><path fill="#24110f" d="M26 48c-3-24 12-32 26-31 16 0 25 12 22 31-4-6-5-12-9-15-10 5-24 5-31 1-5 4-5 9-8 14z"/>${eyes(50)}<path d="M41 59q9 8 18 0" fill="none" stroke="#24110f" stroke-width="3" stroke-linecap="round"/>`, '#f7d154', '#d01530'),
   skin('#d99a66', `<circle cx="50" cy="50" r="23" fill="#d99a66"/><path fill="#1f1512" d="M27 46c0-6 2-12 6-16l-3-9 10 4 5-10 6 8 9-7 1 11 10-1-4 9c4 4 5 7 5 11-14-5-31-6-45 0z"/>${eyes(51)}<path d="M39 59h22q-2 11-11 11t-11-11z" fill="#6b1420"/><path d="M41 59h18v4H41z" fill="#fff"/><circle cx="33" cy="58" r="4" fill="#d01530" opacity=".3"/><circle cx="67" cy="58" r="4" fill="#d01530" opacity=".3"/>`, '#4fb6d8', '#f28c28'),
   skin('#c98b5c', `<circle cx="50" cy="52" r="22" fill="#c98b5c"/><path fill="#f2d48a" d="M50 6 90 41Q50 55 10 41z"/><path fill="#d9ae55" d="M50 6 90 41Q72 47 58 48z"/><path d="M38 17Q50 23 62 17M26 28Q50 38 74 28" fill="none" stroke="#a87927" stroke-width="1.500"/>${eyes(54, 9)}<path fill="#f4f0ea" d="M50 61c-6-3-14 0-17 7 7 1 12 0 17-4 5 4 10 5 17 4-3-7-11-10-17-7z"/><path d="M45 71q5 3 10 0" stroke="#5c1a1a" stroke-width="2.500" fill="none" stroke-linecap="round"/>`, '#17705a', '#5b3a29'),
   skin('#f0bd92', `<path fill="#2a1420" d="M22 82c-5-40 4-66 28-66s33 26 28 66z"/><path fill="#f0bd92" d="M41 62h18v12a9 9 0 0 1-18 0z"/><circle cx="50" cy="49" r="21" fill="#f0bd92"/><path fill="#2a1420" d="M28 48c2-16 10-23 24-23 12 0 19 9 20 23-10-3-19-8-24-16-4 8-11 13-20 16z"/>${eyes(51, 9)}<path d="M37 45q4-3 7-1M56 44q3-2 7 1" stroke="#2a1420" stroke-width="2" fill="none"/><path d="M43 60q7 6 14 0-7-3-14 0z" fill="#c81e5a"/><g fill="#fff"><circle cx="73" cy="32" r="5"/><circle cx="80" cy="36" r="5"/><circle cx="72" cy="40" r="5"/><circle cx="79" cy="29" r="4"/></g><circle cx="76" cy="35" r="3.500" fill="#edbd52"/>`, '#ef8fb0', '#c81e5a')];
 const CHILLI = `<svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#ff3b30" d="M9 9c6-3 13-1 14 5 1 9-6 16-17 19 5-6 4-11 2-16-1-3-1-6 1-8z"/><path fill="#fff" opacity=".45" d="M19 12c2 5 0 10-4 14 2-5 3-9 1-13z"/><path fill="#5fc25a" d="M8 11c1-4 5-6 9-5l3-5 3 2-3 5c2 1 3 3 3 5-3-2-5-2-7 0-2-2-5-3-8-2z"/></svg>`;
 
+let net = null; // the online room this player sits in, or null when playing bots alone
 let g = { level: 3, total: [0, 0, 0, 0], round: 1, s: null, sel: [], said: ['', '', '', ''], paid: false }, hints = [], hintAt = 0, busy = 0, fresh = -1;
 const mem = window.claude?.hot;
-function save() { try { localStorage.setItem(KEY, JSON.stringify(g)); } catch {} }
+const seatNo = p => net ? (p + net.view.me) % 4 : p;
+function save() { if (!net) try { localStorage.setItem(KEY, JSON.stringify(g)); } catch {} }
 const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 const title = m => m.t === 'single' ? (isTwos(m) ? 'Heo' : 'Rác') : m.t === 'pair' ? (isTwos(m) ? 'Đôi heo' : 'Đôi') : m.t === 'triple' ? 'Sám' : m.t === 'quad' ? 'Tứ quý' : m.t === 'run' ? 'Sảnh ' + m.n : m.n / 2 + ' đôi thông';
 const picked = () => classify(g.sel);
-const legal = m => m && g.s.turn === 0 && !g.s.over && (!g.s.table || beats(m, g.s.table)) && (!g.s.must || m.cards.includes(0));
+const legal = m => m && g.s && !net?.busy && g.s.turn === 0 && !g.s.over && (!g.s.table || beats(m, g.s.table)) && (!g.s.must || m.cards.includes(0));
 
 function drawSeat(p) {
-  const s = g.s, n = s.hands[p].length, place = s.order.indexOf(p), el = $('s' + p), on = s.turn === p && !s.over;
+  const s = g.s; if (!s) return lobbySeat(p);
+  const n = s.hands[p].length, place = s.order.indexOf(p), el = $('s' + p), on = s.turn === p && !s.over;
   el.className = 'seat' + (on ? ' turn' : '') + (!s.over && (s.passed[p] || !active(s, p)) ? ' off' : '');
   const tag = place >= 0 && !n ? 'Hạng ' + (place + 1) : g.said[p];
-  el.innerHTML = `<div class="face">${FACE[p]}${n ? `<div class="left${n < 4 ? ' low' : ''}" aria-label="Còn ${n} lá">${n}</div>` : ''}</div><div><div class="who">${WHO[p]}</div><div class="pt">${signed(g.total[p])} điểm</div></div>${tag ? `<div class="say">${tag}</div>` : ''}`;
+  el.innerHTML = `<div class="face">${FACES[seatNo(p)]}${n ? `<div class="left${n < 4 ? ' low' : ''}" aria-label="Còn ${n} lá">${n}</div>` : ''}</div><div><div class="who">${WHO[p]}</div><div class="pt">${signed(g.total[p])} điểm</div></div>${tag ? `<div class="say">${tag}</div>` : ''}`;
 }
 function drawHand() {
+  if (!g.s) return $('hand').innerHTML = '';
   const h = g.s.hands[0], two = innerWidth <= 620 && h.length > 7, cut = two ? Math.ceil(h.length / 2) : h.length;
   const line = cs => `<div class="row">${cs.map(c => `<button data-c="${c}" aria-pressed="${g.sel.includes(c)}" aria-label="${say(c)}">${card(c)}</button>`).join('')}</div>`;
   $('hand').innerHTML = line(h.slice(0, cut)) + (two ? line(h.slice(cut)) : '');
 }
 function drawBar() {
+  $('bar').hidden = !g.s; if (!g.s) return;
   const s = g.s, mine = s.turn === 0 && !s.over, m = picked(), place = s.order.indexOf(0), can = mine && hints.length > 0;
   $('mine').className = mine ? 'turn' : '';
-  $('mine').innerHTML = `<b>${s.over ? 'Hết ván' : place >= 0 ? 'Bạn về hạng ' + (place + 1) : s.cong.includes(0) ? 'Bạn bị cóng' : mine ? (can ? 'Tới lượt bạn' : 'Không chặn được') : s.passed[0] ? 'Đã bỏ lượt' : 'Bạn'}</b> <span>${signed(g.total[0])} điểm</span>`;
+  $('mine').innerHTML = `<b>${s.over ? 'Hết ván' : place >= 0 ? 'Bạn về hạng ' + (place + 1) : s.cong.includes(0) ? 'Bạn bị cóng' : mine ? (can ? 'Tới lượt bạn' : 'Không chặn được') : s.passed[0] ? 'Đã bỏ lượt' : 'Bạn'}</b> <span>${signed(g.total[0])} điểm</span>${net ? ' <em id="clock"></em>' : ''}`;
+  if (net?.lost) $('mine').innerHTML = '<b>Đang kết nối lại…</b>';
+  clock();
   $('play').disabled = !legal(m);
   $('play').textContent = m && mine ? 'Đánh ' + title(m).toLowerCase() : 'Đánh';
   $('pass').disabled = !mine || !s.table; $('pass').classList.toggle('nudge', mine && !can);
@@ -374,7 +186,10 @@ function drawBar() {
   document.querySelectorAll('#hand button').forEach(b => b.setAttribute('aria-pressed', g.sel.includes(+b.dataset.c)));
 }
 function drawPile() {
-  const s = g.s, t = s.table;
+  const s = g.s; $('pile').className = '';
+  if (!s) return drawLobby();
+  const t = s.table, old = net && !t && net.view.last;
+  if (old) { $('pile').className = 'old'; $('pile').innerHTML = `${row(old.cards)}<div id="cap">${s.over ? '' : s.turn ? WHO[s.turn] + ' ra bài' : 'Bạn được ra bài'}</div>`; fresh = -1; return; }
   $('pile').innerHTML = t ? `<div class="row from${fresh === t.by ? t.by : 'x'}">${t.cards.map(c => `<div>${card(c)}</div>`).join('')}</div><div id="cap">${WHO[t.by]}: ${title(t)}</div>`
     : `<div id="cap">${s.over ? '' : s.must ? WHO[s.turn] + ' đi trước, phải có 3 bích' : WHO[s.turn] + (s.turn ? ' ra bài' : ' được ra bài')}</div>`;
   fresh = -1;
@@ -382,6 +197,7 @@ function drawPile() {
 function draw() {
   document.querySelectorAll('#lv button').forEach((b, i) => { b.className = i < g.level ? 'on' : ''; b.setAttribute('aria-pressed', i + 1 === g.level); });
   $('lvn').textContent = LEVELS[g.level - 1];
+  $('room').textContent = net ? 'Phòng ' + net.code : 'Chơi với bạn';
   [1, 2, 3].forEach(drawSeat); drawPile(); drawHand(); drawBar();
 }
 function boom(t) { $('boom').innerHTML = `<b>${t}</b>`; setTimeout(() => { if ($('boom').textContent === t) $('boom').innerHTML = ''; }, 1700); }
@@ -431,31 +247,34 @@ async function over(id) {
   if (!g.paid) { g.paid = true; g.total = g.total.map((t, p) => t + s.pts[p]); g.round++; }
   draw(); save();
   if (!s.white) { await wait(900); if (id !== busy) return; }
-  const me = s.order.indexOf(0), names = s.hands.map(h => twoValue(h));
+  ranks();
+}
+function ranks() {
+  const s = g.s, me = s.order.indexOf(0), names = s.hands.map(h => twoValue(h));
   $('endt').textContent = s.white ? `${WHO[s.order[0]]} tới trắng!` : ['Bạn thắng!', 'Bạn về nhì', 'Bạn về ba', 'Bạn về bét'][me];
   $('ranks').innerHTML = s.order.map((p, i) => {
     const why = s.white ? (i ? '' : s.white) : s.cong.includes(p) ? 'Cóng' + (i === 3 && names[p] ? ', thối heo' : '') : i === 3 && names[p] ? 'Thối heo' : '';
-    return `<div class="rk${p ? '' : ' you'}"><b>${i + 1}</b>${FACE[p]}<span>${WHO[p]}${why ? `<small>${why}</small>` : ''}</span><em>${signed(s.pts[p])}<small>Tổng ${signed(g.total[p])}</small></em></div>`;
+    return `<div class="rk${p ? '' : ' you'}"><b>${i + 1}</b>${FACES[seatNo(p)]}<span>${WHO[p]}${why ? `<small>${why}</small>` : ''}</span><em>${signed(s.pts[p])}<small>Tổng ${signed(g.total[p])}</small></em></div>`;
   }).join('');
   if (!$('end').open) $('end').showModal();
 }
 
 $('lv').innerHTML = LEVELS.map((n, i) => `<button id="lv${i + 1}" aria-label="Mức ${i + 1}: ${n}" title="${n}">${CHILLI}</button>`).join('') + '<span id="lvn" aria-live="polite"></span>';
-$('lv').onclick = e => { const b = e.target.closest('button'); if (b) { g.level = +b.id[2]; draw(); save(); } };
+$('lv').onclick = e => { const b = e.target.closest('button'); if (!b) return; const l = +b.id[2]; if (net) return send('level', { level: l }); g.level = l; draw(); save(); };
 $('hand').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const c = +b.dataset.c; g.sel = g.sel.includes(c) ? g.sel.filter(x => x !== c) : [...g.sel, c]; drawBar(); save();
 };
-const playNow = () => { const m = picked(); if (legal(m)) { g.sel = []; move(m); } };
-const passNow = () => { if (g.s.turn === 0 && g.s.table && !g.s.over) { g.sel = []; move(null); } };
-const hintNow = () => { if (g.s.turn === 0 && hints.length) { g.sel = [...hints[hintAt++ % hints.length].cards]; drawBar(); } };
+const playNow = () => { const m = picked(); if (legal(m)) { g.sel = []; net ? send('play', { cards: m.cards }) : move(m); } };
+const passNow = () => { if (g.s && g.s.turn === 0 && g.s.table && !g.s.over) { g.sel = []; net ? send('play', { cards: null }) : move(null); } };
+const hintNow = () => { if (g.s && g.s.turn === 0 && hints.length) { g.sel = [...hints[hintAt++ % hints.length].cards]; drawBar(); } };
 $('play').onclick = playNow; $('pass').onclick = passNow; $('hint').onclick = hintNow;
 addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]') || e.repeat || e.ctrlKey || e.metaKey) return;
   const k = e.key.toLowerCase();
   if (k === 'enter' && !e.target.closest?.('button')) playNow(); else if (k === 'p') passNow(); else if (k === 'h') hintNow();
 });
-const again = () => { if ($('end').open) $('end').close(); start(g.s.order[0]); };
+const again = () => { if ($('end').open) $('end').close(); net ? send('start') : start(g.s.order[0]); };
 $('again').onclick = again; $('end').addEventListener('cancel', e => { e.preventDefault(); again(); });
 const c = t => t.split(' ').map(x => NAMES.indexOf(x.slice(0, -1)) * 4 + 'bcrh'.indexOf(x.slice(-1)));
 $('exs').innerHTML = [['3b 8b Ah 2h', 'Nhỏ đến lớn: 3 … A, 2 (heo). Cùng số thì bích, chuồn, rô, cơ'],
@@ -465,15 +284,133 @@ $('exs').innerHTML = [['3b 8b Ah 2h', 'Nhỏ đến lớn: 3 … A, 2 (heo). Cù
   ['2b 2h', 'Về bét còn heo là thối: heo đen 1 điểm, heo đỏ 2 điểm'],
   ['3b 4r 9c Kh', 'Chưa đánh lá nào khi có người hết bài là cóng, mất thêm 2 điểm']].map(([a, b]) => `<div class="ex">${row(c(a))}<div>${b}</div></div>`).join('')
   + '<div class="ex" style="display:block"><b>Điểm:</b> nhất +2, nhì +1, ba −1, bét −2. Tới trắng (sảnh rồng, tứ quý heo, 6 đôi, 5 đôi thông) +6.</div>';
-$('help').onclick = () => $('rules').showModal(); $('ok').onclick = () => $('rules').close();
+$('help').onclick = () => { $('reset').hidden = !!net; $('rules').showModal(); }; $('ok').onclick = () => $('rules').close();
 $('reset').onclick = () => { g.total = [0, 0, 0, 0]; g.round = 1; $('rules').close(); start(null); };
 let narrow = innerWidth <= 620; addEventListener('resize', () => { if (narrow !== (innerWidth <= 620)) { narrow = !narrow; drawHand(); } });
 
-mem?.snapshot?.(() => g);
+/* ---------- online rooms ---------- */
+const ERR = { room: 'Không tìm thấy phòng này', full: 'Phòng đã đủ 4 người', busy: 'Máy chủ đang bận, thử lại nhé', off: 'Không kết nối được, thử lại nhé' };
+const SEAT = 'tienlen-seat', NAME = 'tienlen-name';
+const keep = (k, v) => { for (const st of ['sessionStorage', 'localStorage']) try { v == null ? window[st].removeItem(k) : window[st].setItem(k, v); } catch {} };
+const kept = k => { for (const st of ['sessionStorage', 'localStorage']) try { const v = window[st].getItem(k); if (v) return v; } catch {} return null; };
+const asked = () => (new URLSearchParams(location.search).get('phong') || '').toUpperCase().slice(0, 5);
+const link = () => location.origin + location.pathname + '?phong=' + net.code;
+const address = code => { try { history.replaceState(null, '', location.pathname + (code ? '?phong=' + code : '')); } catch {} };
+async function api(body) {
+  let r; try { r = await fetch('/api/room', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(12000) }); } catch { throw Error('off'); }
+  let d; try { d = await r.json(); } catch { throw Error('off'); }
+  if (!r.ok) throw Error(d.error || 'off');
+  return d;
+}
+function lobbySeat(p) {
+  const x = net.view.seats[p], el = $('s' + p); el.className = 'seat' + (x ? '' : ' off');
+  el.innerHTML = `<div class="face">${FACES[seatNo(p)]}</div><div><div class="who">${x ? WHO[p] : 'Ghế trống'}</div>${x ? '' : '<div class="pt">Bot chơi thay</div>'}</div>`;
+}
+function drawLobby() {
+  const n = net.view.seats.filter(Boolean).length;
+  $('pile').innerHTML = `<div class="lobby"><span>Mã phòng</span><b>${esc(net.code)}</b><button class="btn" id="invite">Mời bạn bè</button><button class="btn go" id="go">Bắt đầu (${n} người)</button></div>`;
+  $('invite').onclick = () => invite($('invite')); $('go').onclick = () => send('start');
+}
+async function invite(b) {
+  const was = b.textContent;
+  try { await navigator.clipboard.writeText(link()); b.textContent = 'Đã chép link'; } catch { b.textContent = link().replace('https://', ''); return; }
+  setTimeout(() => { b.textContent = was; }, 1800);
+}
+function clock() {
+  const el = $('clock'); if (!el || !net) return;
+  const left = Math.ceil((net.until - Date.now()) / 1000);
+  el.textContent = g.s && !g.s.over && g.s.turn === 0 && net.until ? Math.max(0, left) + ' giây' : '';
+}
+setInterval(clock, 500);
+function show(v) {
+  const first = !net.view, before = net.view; if (before && v.v < before.v) return;
+  net.view = v; net.seen = Date.now(); net.until = v.left ? Date.now() + v.left : 0;
+  WHO = v.seats.map((x, p) => p === 0 ? 'Bạn' : x ? esc(x.name) : BOTS[(p + v.me) % 4] + ' (bot)');
+  const news = first ? [] : v.log.filter(e => e.q > net.q); net.q = Math.max(net.q, ...v.log.map(e => e.q));
+  const s = v.s;
+  if (before && before.round !== v.round) g.sel = [];
+  g = { level: v.level, total: v.total, s, sel: s ? g.sel.filter(c => s.hands[0].includes(c)) : [], round: v.round, paid: true,
+    said: [0, 1, 2, 3].map(p => !s ? '' : s.cong.includes(p) ? 'Cóng' : s.passed[p] ? 'Bỏ lượt' : v.seats[p]?.away ? 'Vắng mặt' : '') };
+  hints = []; hintAt = 0;
+  if (s && !s.over && s.turn === 0) {
+    const h = s.hands[0], base = cost(h), ms = moves(h, s.table, s.must).map(m => ({ m, v: base - cost(without(h, m)) + .12 * m.n - .03 * R(m.top) })).sort((a, b) => b.v - a.v).map(x => x.m);
+    const best = ms.length && planner(s, 0, ms); hints = best ? [best, ...ms.filter(m => m !== best)] : ms;
+  }
+  if (news.length && s?.table) fresh = s.table.by;
+  draw();
+  for (const e of news) { if (e.chop) boom(`${WHO[e.chop.to]} chặt ${WHO[e.chop.from]}! +${e.chop.amt}`); if (e.cong) boom(e.cong.map(q => WHO[q]).join(', ') + ' cóng!'); }
+  if (v.phase === 'over') { if (!$('end').open && (first || before.phase !== 'over' || before.round !== v.round)) { const id = v.round; setTimeout(() => net?.view.round === id && net.view.phase === 'over' && !$('end').open && ranks(), first ? 0 : 900); } }
+  else if ($('end').open) $('end').close();
+}
+function enter(d) {
+  busy++; net = { code: d.code, token: d.token, view: null, q: 0, seen: Date.now(), until: 0, busy: false, lost: false };
+  keep(SEAT, JSON.stringify({ code: d.code, token: d.token })); address(d.code);
+  g.sel = []; for (const x of ['net', 'end']) if ($(x).open) $(x).close();
+  show(d); poll();
+}
+function goSolo(why) {
+  clearTimeout(timer); net = null; keep(SEAT, null); address(''); WHO = ['Bạn', 'Tèo', 'Bác Tư', 'Cô Na'];
+  g = { level: 3, total: [0, 0, 0, 0], round: 1, s: null, sel: [], said: ['', '', '', ''], paid: false }; if ($('end').open) $('end').close();
+  boot(null); if (why) openNet(why);
+}
+async function send(what, more) {
+  const n = net; if (!n || n.busy) return;
+  n.busy = true; drawBar();
+  try { const d = await api({ do: what, code: n.code, token: n.token, ...more }); if (net !== n) return; n.busy = n.lost = false; d.same ? draw() : show(d); }
+  catch (e) { if (net !== n) return; n.busy = false; if (e.message === 'room' || e.message === 'seat') return goSolo(ERR.room); n.lost = e.message === 'off'; draw(); }
+  poll();
+}
+let timer = 0;
+const IDLE = 10 * 60e3;
+function poll(ms) {
+  clearTimeout(timer); if (!net || document.hidden) return;
+  if (Date.now() - net.seen > IDLE) { // stop asking when nothing happens, so an open tab costs nothing
+    $('boom').innerHTML = '<b style="pointer-events:auto;cursor:pointer;animation:none" role="button" tabindex="0">Chạm để tiếp tục</b>';
+    const b = $('boom').firstChild; b.onclick = b.onkeydown = () => { $('boom').innerHTML = ''; if (net) { net.seen = Date.now(); poll(0); } }; return;
+  }
+  const v = net.view, p = v.s?.turn;
+  timer = setTimeout(ask, ms ?? (net.lost ? 3000 : v.phase !== 'play' ? 2500 : p === 0 ? 5000 : v.seats[p] && !v.seats[p].away ? 1300 : 900));
+}
+async function ask() {
+  const n = net; if (!n) return;
+  try { const d = await api({ do: 'state', code: n.code, token: n.token, v: n.view.v }); if (net !== n) return; const back = n.lost; n.lost = false; if (!d.same) show(d); else if (back) draw(); }
+  catch (e) { if (net !== n) return; if (e.message === 'room' || e.message === 'seat') return goSolo(ERR.room); if (!n.lost) { n.lost = true; draw(); } }
+  poll();
+}
+document.addEventListener('visibilitychange', () => { if (net) document.hidden ? clearTimeout(timer) : poll(0); });
+function openNet(msg = '') {
+  $('nett').textContent = net ? 'Phòng của bạn' : 'Chơi với bạn bè'; $('out').hidden = !!net; $('in').hidden = !net; $('neterr').textContent = msg;
+  if (net) $('incode').textContent = net.code; else { $('name').value ||= kept(NAME) || ''; $('code').value ||= asked(); }
+  $('mk').classList.toggle('alt', !net && !!$('code').value);
+  if (!$('net').open) $('net').showModal();
+}
+async function door(body) {
+  const name = $('name').value.trim(); if (!name) { $('neterr').textContent = 'Nhập tên của bạn trước nhé'; $('name').focus(); return; }
+  if (body.do === 'join' && body.code.length !== 5) { $('neterr').textContent = 'Mã phòng có 5 ký tự'; $('code').focus(); return; }
+  keep(NAME, name); $('neterr').textContent = 'Đang vào…'; $('mk').disabled = $('jn').disabled = true;
+  try { enter(await api({ ...body, name })); } catch (e) { $('neterr').textContent = ERR[e.message] || ERR.off; }
+  $('mk').disabled = $('jn').disabled = false;
+}
+$('room').onclick = () => openNet(); $('netx').onclick = () => $('net').close();
+$('mk').onclick = () => door({ do: 'create', level: g.level });
+$('jn').onclick = () => door({ do: 'join', code: $('code').value.trim().toUpperCase() });
+$('code').onkeydown = e => { if (e.key === 'Enter') $('jn').click(); };
+$('copy').onclick = () => invite($('copy'));
+$('quit').onclick = () => { const n = net; $('net').close(); api({ do: 'leave', code: n.code, token: n.token }).catch(() => {}); goSolo(); };
+
+mem?.snapshot?.(() => net ? null : g);
 function boot(d) {
   if (!d?.s) try { d = JSON.parse(localStorage.getItem(KEY)); } catch {}
   if (d?.s?.hands) { g = { ...g, ...d }; if (g.s.over && g.paid) start(g.s.order[0]); else next(); } else start(null);
 }
 mem?.ready ? mem.ready(boot) : boot(mem?.data);
+if (location.hostname.endsWith('netlify.app')) document.body.classList.add('badge'); // room for the Netlify badge
+if (location.hostname.endsWith('claude.ai') || location.hostname.endsWith('claudeusercontent.com')) $('room').hidden = true; // rooms need the server
+{ // come back to a seat after a reload, or answer an invitation
+  let seat = null; try { seat = JSON.parse(kept(SEAT)); } catch {}
+  const code = asked();
+  if (seat?.token && (!code || code === seat.code)) api({ do: 'state', code: seat.code, token: seat.token }).then(d => enter({ ...d, token: seat.token })).catch(e => { if (e.message === 'room' || e.message === 'seat') { keep(SEAT, null); if (code) openNet(); } });
+  else if (code) openNet();
+}
 }
 </script></body></html>
