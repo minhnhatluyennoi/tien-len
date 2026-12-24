@@ -46,7 +46,7 @@ h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.05;font-weight:800;fl
 .who{font-weight:800;margin-top:6px;font-size:16px}.pt{font-weight:700;font-size:15px}
 .off{opacity:.5}
 .say{position:absolute;z-index:5;left:50%;top:-8px;translate:-50% -60%;background:#fff;color:var(--ink);font-weight:800;font-size:14px;border-radius:12px;padding:3px 10px;white-space:nowrap;box-shadow:0 2px 0 #0004;animation:pop .2s}
-#s2 .say{top:auto;bottom:-20px}
+#s2 .say{top:auto;bottom:-30px}
 @keyframes pop{from{scale:.5;opacity:0}}
 #pile{position:absolute;left:138px;right:138px;top:92px;bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 #pile .row{display:flex;justify-content:center;width:100%;--w:clamp(54px,8vw,74px)}
@@ -80,7 +80,7 @@ h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.05;font-weight:800;fl
 #hand .row button{height:calc(var(--w)*1.4);text-align:left}
 #hand .c{transition:translate .12s}
 #hand [aria-pressed=true] .c{translate:0 -16px;box-shadow:0 0 0 3px var(--straw),0 6px 8px #0005}
-@media(max-width:620px){#app{padding-inline:16px;gap:8px}h1{flex-basis:auto}#lvn{min-width:64px}
+@media(max-width:620px){#app{padding-inline:16px;gap:8px}h1{flex-basis:100%}#help{margin-left:auto}#lvn{min-width:64px}
 #mat{padding:0}.seat{width:78px}.face{width:56px;height:56px}#s1{right:26px;top:44%}#s3{left:22px;top:44%}#pile{left:98px;right:98px;top:84px;--w:50px}#pile .row{--w:50px}
 #hand{--w:58px;padding-top:16px}#hand .row+.row{margin-top:-14px}
 #mine{flex:1 0 100%;display:flex;justify-content:center;gap:10px;padding:2px}.btn{flex:1 1 auto;padding:0 10px}.btn.go{min-width:110px}}
